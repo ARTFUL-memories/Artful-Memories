@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTFUL MEMORIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4af37;
+    --black: #0a0a0a;
+    --dark: #121212;
+    --text: #ffffff;
+    --glass: rgba(255, 255, 255, 0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 1rem 5%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+  }
+
+  .glass-logo {
+    padding: 0.5rem 1.5rem;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  .glass-logo span { color: #fff; font-weight: normal; }
+
+  .hero {
+    padding: 10rem 5% 5rem;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 1rem; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { color: #888; font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+
+  .steps {
+    padding: 4rem 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .step-card { padding: 2rem; background: var(--dark); border-bottom: 2px solid var(--gold); }
+  .step-card h3 { color: var(--gold); margin-bottom: 1rem; }
+
+  .order-container {
+    padding: 5rem 5%;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .form-box {
+    background: var(--dark);
+    padding: 3rem;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  
+  .input-group { margin-bottom: 1.5rem; }
+  .input-group label { display: block; color: var(--gold); margin-bottom: 0.5rem; font-size: 0.9rem; }
+  .input-group input, .input-group textarea {
+    width: 100%; padding: 1rem; background: #000; border: 1px solid #333; color: #fff; font-family: inherit;
+  }
+  .input-group input:focus { border-color: var(--gold); outline: none; }
+
+  .btn-send {
+    width: 100%; padding: 1.2rem;
+    background: var(--gold); color: #000;
+    border: none; font-weight: 700; font-size: 1.1rem;
+    cursor: pointer; transition: 0.3s;
+  }
+  .btn-send:hover { background: #f1d592; }
+
+  .success-message { display: none; text-align: center; color: var(--gold); padding: 2rem; }
+
+  footer { padding: 3rem; text-align: center; border-top: 1px solid #1a1a1a; color: #444; font-size: 0.9rem; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.2rem; }
+    .form-box { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="glass-logo">ARTFUL <span>MEMORIES</span></div>
+</nav>
+
+<section class="hero">
+  <h1>حوّل <em>صورك</em> إلى ذكرى فنية</h1>
+  <p>ببساطة.. اترك بياناتك وسنتواصل معك لتحويل صورتك المفضلة إلى لوحة فنية مطبوعة.</p>
+</section>
+
+<section class="steps">
+  <div class="step-card">
+    <h3>1. اطلب الخدمة</h3>
+    <p>ضع اسمك ورقمك وسنتصل بك فوراً.</p>
+  </div>
+  <div class="step-card">
+    <h3>2. نجهز التصميم</h3>
+    <p>نصمم لك لوحتك باحترافية عالية.</p>
+  </div>
+  <div class="step-card">
+    <h3>3. استلام الطلب</h3>
+    <p>نتواصل معك للتوصيل في أقرب وقت.</p>
+  </div>
+</section>
+
+<section class="order-container">
+  <div class="form-box">
+    <h2 style="text-align: center; margin-bottom: 2rem; font-family: 'Playfair Display';">اطلب الآن</h2>
+    
+    <form id="orderForm" action="https://formspree.io/f/xreaaqqv" method="POST">
+      <div class="input-group">
+        <label>الاسم الكامل</label>
+        <input type="text" name="name" required placeholder="ادخل اسمك هنا">
+      </div>
+      
+      <div class="input-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" name="phone" required placeholder="06XXXXXXXX">
+      </div>
+
+      <div class="input-group">
+        <label>ملاحظات (اختياري)</label>
+        <textarea name="message" rows="3" placeholder="أي تفاصيل تود إضافتها..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-send">إرسال الطلب</button>
+    </form>
+    
+    <div id="msg" class="success-message">
+      <h3>شكراً لك!</h3>
+      <p>تم استلام بياناتك بنجاح، سنتواصل معك قريباً لطلب الصورة وإتمام الطلب.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>ARTFUL memories &copy; 2026</p>
+</footer>
+
+<script>
+  document.getElementById('orderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-send');
+    const form = this;
+    const msg = document.getElementById('msg');
+    
+    btn.textContent = 'جارٍ الإرسال...';
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        form.style.display = 'none';
+        msg.style.display = 'block';
+      } else {
+        btn.textContent = 'خطأ، حاول مرة أخرى';
+        btn.disabled = false;
+      }
+    } catch (error) {
+      btn.textContent = 'خطأ في الاتصال';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
